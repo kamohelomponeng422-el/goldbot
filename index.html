@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#07172f">
+  <meta name="description" content="GoldBot educational gold market dashboard with simulated paper trading.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>GoldBot — Paper Trading</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brand-icon">G</div><div><b>GoldBot</b><small>GOLD MARKET TERMINAL</small></div></div>
+    <div class="top-right"><span class="mode-pill"><i></i> PAPER MODE</span><button id="installBtn" class="install-btn" hidden>Install app</button></div>
+  </header>
+
+  <main class="shell">
+    <section class="notice"><b>Simulation only.</b> GoldBot does not connect to a broker or place real-money orders. Market prices are indicative and may be delayed.</section>
+
+    <section class="hero-grid">
+      <article class="panel price-panel">
+        <div class="panel-head"><span>XAU / USD</span><span id="feedStatus" class="feed-status"><i></i> Connecting…</span></div>
+        <div class="price-line"><div><div id="goldPrice" class="big-price">—</div><div id="priceChange" class="muted">Waiting for market data</div></div><div class="gold-mark">Au</div></div>
+        <div class="meta-row"><span>USD per troy ounce</span><span id="updatedAt">Updated —</span></div>
+      </article>
+      <article class="panel balance-panel">
+        <div class="panel-head"><span>VIRTUAL ACCOUNT</span><span class="tiny-tag">DEMO</span></div>
+        <div id="balance" class="big-price">$10,000.00</div>
+        <div class="balance-stats"><div><small>Open P/L</small><b id="openPnl">$0.00</b></div><div><small>Closed P/L</small><b id="closedPnl">$0.00</b></div></div>
+      </article>
+    </section>
+
+    <section class="panel chart-panel">
+      <div class="section-head"><div><h2>Gold price</h2><p>Live observations collected while this app is open</p></div><span class="chart-chip">30 sec refresh</span></div>
+      <div class="chart-wrap"><canvas id="priceChart" aria-label="Gold price line chart"></canvas><div id="chartEmpty" class="chart-empty">Waiting for the first price observations…</div></div>
+      <div class="chart-legend"><span><i class="legend-gold"></i> XAU/USD</span><span><i class="legend-ema"></i> EMA 9</span><span><i class="legend-ema2"></i> EMA 21</span></div>
+    </section>
+
+    <section class="stats-grid">
+      <article class="panel metric"><small>EMA 9</small><b id="emaFast">—</b><span>Short trend</span></article>
+      <article class="panel metric"><small>EMA 21</small><b id="emaSlow">—</b><span>Long trend</span></article>
+      <article class="panel metric"><small>RSI (14)</small><b id="rsi">—</b><span id="rsiLabel">Momentum</span></article>
+      <article class="panel metric"><small>BOT SIGNAL</small><b id="signal" class="signal-neutral">WAIT</b><span id="signalReason">Gathering data</span></article>
+    </section>
+
+    <section class="trade-grid">
+      <article class="panel">
+        <div class="section-head"><div><h2>Paper trading</h2><p>Practice with virtual funds only</p></div><span class="tiny-tag">NO BROKER</span></div>
+        <div class="trade-controls">
+          <label>Virtual quantity <select id="quantity"><option value="0.01">0.01 oz</option><option value="0.02">0.02 oz</option><option value="0.05">0.05 oz</option><option value="0.10">0.10 oz</option></select></label>
+          <div class="button-row"><button id="buyBtn" class="buy-btn" disabled>Simulate buy</button><button id="sellBtn" class="sell-btn" disabled>Simulate sell</button></div>
+        </div>
+        <div class="auto-row"><div><b>Automatic paper trading</b><small>Uses EMA 9/21 and RSI signals</small></div><label class="switch"><input id="autoToggle" type="checkbox"><span></span></label></div>
+        <div class="settings-row"><label>Stop loss ($/oz)<input id="stopInput" type="number" min="1" max="100" step="1" value="8"></label><label>Take profit ($/oz)<input id="targetInput" type="number" min="1" max="200" step="1" value="12"></label></div>
+        <p class="hint">Paper trades use a simulated $0.30/oz spread. Positions are unleveraged and use virtual funds.</p>
+      </article>
+      <article class="panel">
+        <div class="section-head"><div><h2>Open position</h2><p>Your current simulated trade</p></div></div>
+        <div id="positionBox" class="empty-state">No open paper position</div>
+        <button id="closeBtn" class="close-btn" disabled>Close position</button>
+      </article>
+    </section>
+
+    <section class="panel history-panel">
+      <div class="section-head"><div><h2>Trade history</h2><p>Saved on this device</p></div><button id="resetBtn" class="text-btn">Reset demo account</button></div>
+      <div class="table-scroll"><table><thead><tr><th>Time</th><th>Side</th><th>Entry</th><th>Exit</th><th>P/L</th></tr></thead><tbody id="historyBody"><tr><td colspan="5" class="empty-cell">No completed trades yet</td></tr></tbody></table></div>
+    </section>
+    <footer>GoldBot is an educational simulator, not financial advice. Price feed: Gold-API.com. Verify market data independently.</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
